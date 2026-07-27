@@ -4,8 +4,8 @@ import React from "react";
 
 export function NextChapterPlaceholder() {
   return (
-    <section className="relative w-full py-24 sm:py-32 border-b border-[var(--border-primary)] bg-[var(--bg-primary)] text-[var(--fg-primary)] select-none overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-16 flex flex-col items-start gap-6">
+    <section className="relative w-full py-12 sm:py-16 border-b border-[var(--border-primary)] bg-[var(--bg-primary)] text-[var(--fg-primary)] select-none overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-16 flex flex-col items-start gap-4">
         <div className="font-mono text-xs tracking-widest uppercase text-[var(--fg-muted)] flex items-center gap-3">
           <span className="font-semibold text-[var(--fg-primary)]">02</span>
           <span className="text-[var(--fg-subtle)]">//</span>

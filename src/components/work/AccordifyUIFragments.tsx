@@ -1,22 +1,22 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import { useCursor } from "@/components/cursor/CursorContext";
 
 export function AccordifyLogoMark() {
   return (
     <div className="flex items-center gap-3">
-      {/* Gold Architectural Monogram */}
-      <div className="relative w-8 h-8 flex items-center justify-center border border-[#c5a059]/40 bg-[#121212]">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          className="w-5 h-5 text-[#c5a059]"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        >
-          <path d="M12 3L3 9V21L12 15L21 21V9L12 3Z" />
-          <path d="M12 3V15" />
-        </svg>
+      {/* Real Accordify Brand Logo Asset */}
+      <div className="relative w-8 h-8 flex items-center justify-center p-0.5 border border-[#c5a059]/30 bg-[#0d0d0e]">
+        <Image
+          src="/projects/accordify/logo.png"
+          alt="Accordify Logo"
+          width={32}
+          height={32}
+          className="object-contain"
+          priority
+        />
       </div>
       <span className="font-mono text-sm tracking-[0.25em] font-bold text-[var(--fg-primary)] uppercase">
         ACCORDIFY
@@ -25,72 +25,99 @@ export function AccordifyLogoMark() {
   );
 }
 
-export function NDADocumentPanel() {
+export function AccordifyMainHeroCrop() {
+  const { setCursorState } = useCursor();
+
   return (
-    <div className="accordify-panel border border-[var(--border-primary)] bg-[#0d0d0e] p-5 sm:p-6 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
-      {/* Gold subtle border highlight */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c5a059]/60 to-transparent" />
+    <div
+      onMouseEnter={() => setCursorState("VIEW")}
+      onMouseLeave={() => setCursorState("DEFAULT")}
+      className="accordify-panel border border-[var(--border-primary)] bg-[#0c0c0e] relative overflow-hidden group transition-border duration-300 hover:border-[#c5a059]/50 w-full"
+    >
+      {/* Structural Gold Line Accent */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c5a059]/50 to-transparent z-20" />
 
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)] font-mono text-[10px] sm:text-xs tracking-widest text-[var(--fg-muted)] uppercase">
-        <span className="text-[#c5a059] font-semibold">CONFIDENTIAL NDA // V4.2</span>
-        <span>STATUS: VERIFIED</span>
+      {/* Art-Directed Dominant Real Dark Interface Crop */}
+      <div className="relative w-full h-[380px] sm:h-[480px] md:h-[560px] lg:h-[620px] overflow-hidden bg-[#0a0a0c]">
+        <Image
+          src="/projects/accordify/landing-dark.png"
+          alt="Accordify Real Product Interface"
+          fill
+          sizes="(max-width: 1024px) 100vw, 65vw"
+          quality={98}
+          priority
+          className="object-cover object-[0%_0%] sm:object-[2%_2%] md:object-[3%_4%] filter brightness-[0.96] contrast-[1.04] group-hover:scale-[1.01] transition-transform duration-700 ease-out"
+        />
       </div>
 
-      {/* Contract Preview Content */}
-      <div className="my-4 space-y-2.5 font-mono text-[11px] sm:text-xs text-[var(--fg-subtle)] leading-relaxed">
-        <p className="text-[var(--fg-primary)] font-medium">
-          1. MUTUAL NON-DISCLOSURE & INTELLECTUAL PROPERTY
-        </p>
-        <p className="line-clamp-2 text-[var(--fg-muted)]">
-          &quot;Proprietary vector embeddings, retrieval pipelines, and legal parameters shall remain strictly confidential under multi-tenant RAG isolation...&quot;
-        </p>
-      </div>
-
-      {/* AI Risk Score Analysis */}
-      <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-[10px] sm:text-xs">
-        <span className="text-[var(--fg-subtle)]">COMPLIANCE RATING</span>
-        <span className="text-[#c5a059] font-bold tracking-widest bg-[#c5a059]/10 px-2 py-0.5 border border-[#c5a059]/30">
-          98.4% SAFE
-        </span>
+      {/* Structural Caption Footer */}
+      <div className="p-4 border-t border-[var(--border-subtle)] bg-[#080808] flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-widest text-[var(--fg-muted)] uppercase">
+        <span>REAL INTERFACE // LEGAL OPERATING SYSTEM</span>
+        <span className="text-[#c5a059]">VIEW ↗</span>
       </div>
     </div>
   );
 }
 
-export function GenerateContractCTA() {
+export function AccordifyWorkflowCrop() {
+  const { setCursorState } = useCursor();
+
   return (
-    <div className="accordify-panel border border-[var(--border-primary)] bg-[#121214] p-4 sm:p-5 flex items-center justify-between relative group hover:border-[#c5a059]/50 transition-colors duration-300">
-      <div className="flex flex-col gap-1 font-mono text-xs tracking-widest">
-        <span className="text-[var(--fg-subtle)] uppercase text-[10px]">ACTION PIPELINE</span>
-        <span className="text-[var(--fg-primary)] font-semibold uppercase">
-          GENERATE CONTRACT
-        </span>
+    <div
+      onMouseEnter={() => setCursorState("VIEW")}
+      onMouseLeave={() => setCursorState("DEFAULT")}
+      className="accordify-panel border border-[var(--border-primary)] bg-[#0d0d0f] relative overflow-hidden group transition-border duration-300 hover:border-[#c5a059]/50 w-full flex flex-col justify-between"
+    >
+      {/* Art-Directed Secondary Light Interface Crop */}
+      <div className="relative w-full h-[220px] sm:h-[260px] overflow-hidden bg-[#0c0c0e]">
+        <Image
+          src="/projects/accordify/landing-light.png"
+          alt="Accordify Contract Workflow Interface"
+          fill
+          sizes="(max-width: 768px) 100vw, 35vw"
+          quality={95}
+          className="object-cover object-[2%_5%] sm:object-[5%_10%] filter brightness-[0.92] contrast-[1.04] group-hover:scale-[1.015] transition-transform duration-700 ease-out"
+        />
       </div>
 
-      {/* Gold Action Button */}
-      <div className="flex items-center gap-2 border border-[#c5a059]/60 px-3 py-1.5 bg-[#c5a059]/10 text-[#c5a059] font-mono text-xs tracking-widest uppercase font-semibold group-hover:bg-[#c5a059] group-hover:text-[#080808] transition-all duration-300">
-        <span>EXECUTE</span>
-        <span>→</span>
+      {/* Caption Footer */}
+      <div className="p-4 border-t border-[var(--border-subtle)] bg-[#0a0a0c] flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-widest text-[var(--fg-subtle)] uppercase">
+        <span>WORKFLOW & REVIEW</span>
+        <span className="text-[#c5a059]">DETAIL ↗</span>
       </div>
     </div>
   );
 }
 
-export function ContractTelemetryPanel() {
+export function AccordifySystemCapabilities() {
   return (
-    <div className="accordify-panel border border-[var(--border-primary)] bg-[#0a0a0c] p-4 sm:p-5 font-mono text-[10px] sm:text-xs tracking-widest text-[var(--fg-subtle)] space-y-2 uppercase">
-      <div className="flex justify-between items-center text-[var(--fg-muted)]">
-        <span>RETRIEVAL ENGINE</span>
-        <span className="text-[#c5a059]">HYBRID RAG</span>
+    <div className="accordify-panel border border-[var(--border-primary)] bg-[#08080a] p-6 font-mono text-xs tracking-widest text-[var(--fg-subtle)] space-y-4 uppercase h-full flex flex-col justify-between">
+      <div className="text-[var(--fg-muted)] font-semibold border-b border-[var(--border-subtle)] pb-2 flex items-center justify-between">
+        <span>SYSTEMS</span>
+        <span className="text-[#c5a059]">// REAL PRODUCT</span>
       </div>
-      <div className="flex justify-between items-center">
-        <span>LATENCY</span>
-        <span>42MS</span>
+
+      <div className="space-y-3 text-[var(--fg-primary)] pt-1">
+        <div className="flex items-center gap-2 border-l border-[var(--border-primary)] pl-3">
+          <span className="h-1 w-1 rounded-full bg-[#c5a059]" />
+          <span>CONTRACT GENERATION</span>
+        </div>
+        <div className="flex items-center gap-2 border-l border-[var(--border-primary)] pl-3">
+          <span className="h-1 w-1 rounded-full bg-[#c5a059]" />
+          <span>DOCUMENT INTELLIGENCE</span>
+        </div>
+        <div className="flex items-center gap-2 border-l border-[var(--border-primary)] pl-3">
+          <span className="h-1 w-1 rounded-full bg-[#c5a059]" />
+          <span>AUTHENTICITY DETECTION</span>
+        </div>
+        <div className="flex items-center gap-2 border-l border-[var(--border-primary)] pl-3">
+          <span className="h-1 w-1 rounded-full bg-[#c5a059]" />
+          <span>CONTRACT MANAGEMENT</span>
+        </div>
       </div>
-      <div className="flex justify-between items-center">
-        <span>STORE</span>
-        <span>SUPABASE VECTOR</span>
+
+      <div className="pt-3 border-t border-[var(--border-subtle)] text-[10px] text-[var(--fg-subtle)]">
+        AUTHENTIC PRODUCT MATERIAL
       </div>
     </div>
   );

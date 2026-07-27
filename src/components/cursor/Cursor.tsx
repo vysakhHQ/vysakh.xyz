@@ -48,7 +48,9 @@ export function Cursor() {
   }
 
   const isScroll = cursorState === "SCROLL";
-  const displayLabel = cursorLabel || (isScroll ? "SCROLL ↓" : null);
+  const isView = cursorState === "VIEW";
+  const displayLabel =
+    cursorLabel || (isScroll ? "SCROLL ↓" : isView ? "VIEW ↗" : null);
 
   return (
     <div
@@ -58,12 +60,12 @@ export function Cursor() {
       {/* Restrained Core Cursor Point */}
       <div
         className={`rounded-full bg-[var(--fg-primary)] transition-all duration-200 ease-out flex items-center justify-center ${
-          isScroll
-            ? "px-3 py-1 bg-[var(--fg-primary)] text-[var(--bg-primary)] font-mono text-[10px] tracking-widest font-semibold uppercase"
+          displayLabel
+            ? "px-3 py-1 bg-[var(--fg-primary)] text-[var(--bg-primary)] font-mono text-[10px] tracking-widest font-semibold uppercase shadow-lg"
             : "w-2.5 h-2.5"
         }`}
       >
-        {displayLabel && isScroll && <span>{displayLabel}</span>}
+        {displayLabel && <span>{displayLabel}</span>}
       </div>
     </div>
   );
