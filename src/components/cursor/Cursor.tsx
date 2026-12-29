@@ -1,28 +1,33 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { useCursor } from "./CursorContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+function subscribePointerMedia(callback: () => void) {
+  const media = window.matchMedia("(pointer: fine)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getPointerSnapshot() {
+  return window.matchMedia("(pointer: fine)").matches;
+}
+
+function getPointerServerSnapshot() {
+  return false;
+}
 
 export function Cursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const { cursorState, cursorLabel } = useCursor();
   const prefersReducedMotion = useReducedMotion();
-  const [isFinePointer, setIsFinePointer] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const media = window.matchMedia("(pointer: fine)");
-    setIsFinePointer(media.matches);
-
-    const handlePointerChange = (e: MediaQueryListEvent) => {
-      setIsFinePointer(e.matches);
-    };
-
-    media.addEventListener("change", handlePointerChange);
-    return () => media.removeEventListener("change", handlePointerChange);
-  }, []);
+  const isFinePointer = useSyncExternalStore(
+    subscribePointerMedia,
+    getPointerSnapshot,
+    getPointerServerSnapshot
+  );
 
   useEffect(() => {
     if (!isFinePointer || prefersReducedMotion || !cursorRef.current) return;
@@ -43,10 +48,7 @@ export function Cursor() {
     };
   }, [isFinePointer, prefersReducedMotion]);
 
-  if (!isFinePointer || prefersReducedMotion) {
-    return null;
-  }
-
+  const isVisible = isFinePointer && !prefersReducedMotion;
   const isScroll = cursorState === "SCROLL";
   const isView = cursorState === "VIEW";
   const displayLabel =
@@ -55,7 +57,10 @@ export function Cursor() {
   return (
     <div
       ref={cursorRef}
-      className="fixed top-0 left-0 z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-200 ease-out"
+      aria-hidden="true"
+      className={`fixed top-0 left-0 z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-opacity duration-200 ease-out ${
+        isVisible ? "opacity-100" : "opacity-0 pointer-events-none invisible"
+      }`}
     >
       {/* Restrained Core Cursor Point */}
       <div

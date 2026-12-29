@@ -9,7 +9,7 @@ export function HeroMetaUpper() {
         <span className="font-semibold text-[var(--fg-primary)]">
           COMPUTER SCIENCE
         </span>
-        <span className="text-[var(--fg-subtle)]">//</span>
+        <span className="text-[var(--fg-subtle)]">{"//"}</span>
         <span>CREATIVE DEVELOPMENT</span>
       </div>
       <div className="flex items-center gap-3 text-[var(--fg-subtle)]">

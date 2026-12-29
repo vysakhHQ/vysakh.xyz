@@ -94,7 +94,7 @@ export function AccordifySystemCapabilities() {
     <div className="accordify-panel border border-[var(--border-primary)] bg-[#08080a] p-6 font-mono text-xs tracking-widest text-[var(--fg-subtle)] space-y-4 uppercase h-full flex flex-col justify-between">
       <div className="text-[var(--fg-muted)] font-semibold border-b border-[var(--border-subtle)] pb-2 flex items-center justify-between">
         <span>SYSTEMS</span>
-        <span className="text-[#c5a059]">// REAL PRODUCT</span>
+        <span className="text-[#c5a059]">{"// REAL PRODUCT"}</span>
       </div>
 
       <div className="space-y-3 text-[var(--fg-primary)] pt-1">

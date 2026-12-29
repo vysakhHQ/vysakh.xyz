@@ -46,12 +46,6 @@ export function IntroSequence({ onComplete }: IntroSequenceProps) {
     () => {
       if (shouldPlayIntro === null || !containerRef.current) return;
 
-      // Remove pre-hydration pending style tag if created by layout script
-      const pendingStyle = document.getElementById("intro-pending-style");
-      if (pendingStyle) {
-        pendingStyle.remove();
-      }
-
       // Skipped intro (already seen or reduced motion preference)
       if (!shouldPlayIntro || prefersReducedMotion) {
         gsap.set(".grid-bg", { opacity: 0.4 });
@@ -259,6 +253,17 @@ export function IntroSequence({ onComplete }: IntroSequenceProps) {
           },
           2.25
         );
+
+        // Seamless dissolve into interactive Hero stage
+        tl.to(
+          containerRef.current,
+          {
+            opacity: 0,
+            duration: 0.35,
+            ease: "power2.inOut",
+          },
+          2.6
+        );
       }, containerRef);
 
       return () => {
@@ -272,7 +277,7 @@ export function IntroSequence({ onComplete }: IntroSequenceProps) {
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 md:p-16 select-none overflow-hidden bg-[var(--bg-primary)] text-[var(--fg-primary)]"
+      className="fixed inset-0 z-50 min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 md:p-16 select-none overflow-hidden bg-[var(--bg-primary)] text-[var(--fg-primary)]"
     >
       {/* Background Structural Grid */}
       <div
@@ -297,7 +302,7 @@ export function IntroSequence({ onComplete }: IntroSequenceProps) {
         {/* Act 1: Microtype Identity Signal Words Slot */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-30">
           <div className="relative h-14 w-full flex items-center justify-center">
-            {IDENTITY_WORDS.map((word, idx) => (
+            {IDENTITY_WORDS.map((word) => (
               <span
                 key={word}
                 className="identity-word absolute font-mono text-base sm:text-lg md:text-xl tracking-[0.35em] font-semibold uppercase text-[var(--fg-primary)] border-y border-[var(--border-primary)] py-1.5 px-4 bg-[var(--bg-primary)]"

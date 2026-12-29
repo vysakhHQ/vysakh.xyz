@@ -1,16 +1,64 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import { usePointerVelocity } from "@/hooks/usePointerVelocity";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useCharacterContext } from "@/components/character/CharacterContext";
+import { LetterBounds } from "@/types/character";
 
 const LETTERS = ["V", "Y", "S", "A", "K", "H"];
+
+interface CachedLetterCenter {
+  centerX: number;
+  centerY: number;
+}
 
 export function HeroTitle() {
   const containerRef = useRef<HTMLDivElement>(null);
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const cachedCentersRef = useRef<CachedLetterCenter[]>([]);
   const prefersReducedMotion = useReducedMotion();
+  const { setLetterBounds } = useCharacterContext();
+
+  // Measure and cache resting geometry for all letters
+  const updateGeometryCache = useCallback(() => {
+    if (typeof window === "undefined" || !containerRef.current) return;
+
+    const boundsList: LetterBounds[] = [];
+    const centersList: CachedLetterCenter[] = [];
+
+    const containerRect = containerRef.current.getBoundingClientRect();
+
+    letterRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      centersList[idx] = { centerX, centerY };
+
+      boundsList.push({
+        letter: LETTERS[idx],
+        index: idx,
+        x: rect.left,
+        y: rect.top,
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        centerX,
+        centerY,
+        stageX: rect.left - containerRect.left,
+        stageY: rect.top - containerRect.top,
+      });
+    });
+
+    cachedCentersRef.current = centersList;
+    setLetterBounds(boundsList);
+  }, [setLetterBounds]);
 
   // Animators for inner physics target elements
   const animatorsRef = useRef<
@@ -24,7 +72,7 @@ export function HeroTitle() {
     }[]
   >([]);
 
-  // Initialize GSAP quickTo animators with staggered organic return durations
+  // Initialize GSAP quickTo animators and setup geometry cache listeners
   useEffect(() => {
     if (prefersReducedMotion) return;
 
@@ -52,9 +100,25 @@ export function HeroTitle() {
         skewXTo: gsap.quickTo(el, "skewX", { duration: returnDuration * 0.7, ease }),
       };
     });
-  }, [prefersReducedMotion]);
 
-  // Field of Influence pointer proximity & velocity listener
+    // Initial measurement
+    updateGeometryCache();
+
+    // Cache invalidation & refresh listeners
+    window.addEventListener("resize", updateGeometryCache, { passive: true });
+    window.addEventListener("scroll", updateGeometryCache, { passive: true });
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(updateGeometryCache);
+    }
+
+    return () => {
+      window.removeEventListener("resize", updateGeometryCache);
+      window.removeEventListener("scroll", updateGeometryCache);
+    };
+  }, [prefersReducedMotion, updateGeometryCache]);
+
+  // Field of Influence pointer proximity & velocity listener with cached coordinates
   usePointerVelocity((pos) => {
     if (prefersReducedMotion || typeof window === "undefined") return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -66,9 +130,10 @@ export function HeroTitle() {
       const anims = animatorsRef.current[index];
       if (!anims) return;
 
-      const rect = el.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
+      const cached = cachedCentersRef.current[index];
+      // Fallback to direct measurement only if cache not yet populated
+      const centerX = cached?.centerX ?? (el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2);
+      const centerY = cached?.centerY ?? (el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2);
 
       const dx = pos.x - centerX;
       const dy = pos.y - centerY;

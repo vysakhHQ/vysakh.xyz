@@ -110,7 +110,7 @@ export function AccordifyChapter() {
             <div className="pt-6 border-t border-[var(--border-subtle)] space-y-3 font-mono text-xs tracking-widest text-[var(--fg-subtle)] uppercase">
               <div className="text-[var(--fg-muted)] font-semibold flex items-center justify-between">
                 <span>SYSTEMS</span>
-                <span className="text-[#c5a059]">// CAPABILITIES</span>
+                <span className="text-[#c5a059]">{"// CAPABILITIES"}</span>
               </div>
               <div className="space-y-2 text-[var(--fg-primary)] text-[11px]">
                 <div className="flex items-center gap-2 border-l border-[var(--border-primary)] pl-3">

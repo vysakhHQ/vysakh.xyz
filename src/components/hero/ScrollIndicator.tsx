@@ -54,7 +54,7 @@ export function ScrollIndicator() {
       aria-label="Scroll to explore selected work"
     >
       <span className="font-semibold text-[var(--fg-primary)]">01</span>
-      <span className="text-[var(--fg-subtle)]">//</span>
+      <span className="text-[var(--fg-subtle)]">{"//"}</span>
       <span className="group-hover:translate-y-0.5 transition-transform duration-200 inline-block">
         SCROLL ↓
       </span>

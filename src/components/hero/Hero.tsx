@@ -10,6 +10,8 @@ import { HeroTitle } from "./HeroTitle";
 import { HeroMetaUpper, HeroMetaLower } from "./HeroMeta";
 import { ScrollIndicator } from "./ScrollIndicator";
 import { SelectedWork } from "@/components/work/SelectedWork";
+import { CharacterProvider } from "@/components/character/CharacterContext";
+import { CharacterStage } from "@/components/character/CharacterStage";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 if (typeof window !== "undefined") {
@@ -21,30 +23,33 @@ export function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   // Responsive, direct Lenis Smooth Scroll
-  useGSAP(() => {
-    if (typeof window !== "undefined" || prefersReducedMotion) return;
+  useGSAP(
+    () => {
+      if (typeof window === "undefined" || prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      duration: 0.9,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.2,
-    });
+      const lenis = new Lenis({
+        duration: 0.9,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.2,
+      });
 
-    lenis.on("scroll", ScrollTrigger.update);
+      lenis.on("scroll", ScrollTrigger.update);
 
-    const tickerCb = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+      const tickerCb = (time: number) => {
+        lenis.raf(time * 1000);
+      };
 
-    gsap.ticker.add(tickerCb);
-    gsap.ticker.lagSmoothing(0);
+      gsap.ticker.add(tickerCb);
+      gsap.ticker.lagSmoothing(0);
 
-    return () => {
-      gsap.ticker.remove(tickerCb);
-      lenis.destroy();
-    };
-  }, [prefersReducedMotion]);
+      return () => {
+        gsap.ticker.remove(tickerCb);
+        lenis.destroy();
+      };
+    },
+    { dependencies: [prefersReducedMotion] }
+  );
 
   // Overlapping 3-Stage Scroll Choreography (ZERO Dead Zone Gap)
   useGSAP(
@@ -180,70 +185,75 @@ export function Hero() {
   );
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-[var(--bg-primary)]">
-      {/* Pinned Stage Container for Seamless Overlap */}
-      <div className="relative w-full min-h-screen overflow-hidden">
-        {/* Chapter 00 Hero Stage */}
-        <section className="absolute inset-0 w-full h-full flex flex-col justify-between p-6 sm:p-12 md:p-16 z-10 pointer-events-none">
-          {/* Background Grid */}
-          <div
-            className="grid-bg absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none transition-opacity duration-300"
-            aria-hidden="true"
-          />
+    <CharacterProvider>
+      <div ref={containerRef} className="relative w-full min-h-screen bg-[var(--bg-primary)]">
+        {/* Pinned Stage Container for Seamless Overlap */}
+        <div className="relative w-full min-h-screen overflow-hidden">
+          {/* Chapter 00 Hero Stage */}
+          <section className="absolute inset-0 w-full h-full flex flex-col justify-between p-6 sm:p-12 md:p-16 z-10 pointer-events-none">
+            {/* Background Grid */}
+            <div
+              className="grid-bg absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none transition-opacity duration-300"
+              aria-hidden="true"
+            />
 
-          {/* Navigation Header */}
-          <div className="pointer-events-auto">
-            <Header />
-          </div>
+            {/* Character Interaction Boundary Layer (GPU transform stage) */}
+            <CharacterStage />
 
-          {/* Main Hero Editorial Stage */}
-          <div className="relative z-10 my-auto py-12 flex flex-col items-start justify-center w-full pointer-events-auto">
-            <HeroMetaUpper />
-            <HeroTitle />
-            <HeroMetaLower />
-          </div>
-
-          {/* Scroll Affordance Bar */}
-          <footer className="relative z-20 flex items-center justify-between pt-4 border-t border-[var(--border-primary)] pointer-events-auto">
-            <div className="font-mono text-xs tracking-widest text-[var(--fg-subtle)] uppercase">
-              CHAPTER // 00
-            </div>
-            <ScrollIndicator />
-          </footer>
-        </section>
-
-        {/* Chapter 01 Entry: Masked Overlap Reveal directly behind Hero */}
-        <section
-          style={{ clipPath: "inset(100% 0% 0% 0%)" }}
-          className="chapter-01-boundary absolute inset-0 w-full h-full flex flex-col justify-start bg-[var(--bg-primary)] text-[var(--fg-primary)] select-none z-20 overflow-y-auto overflow-x-hidden"
-        >
-          <div className="chapter-01-content translate-y-10 opacity-0 w-full flex flex-col items-start">
-            {/* Chapter 01 Header */}
-            <div className="w-full p-6 sm:p-12 md:p-16 flex flex-col items-start gap-4 border-b border-[var(--border-primary)]">
-              <div className="font-mono text-xs tracking-widest uppercase text-[var(--fg-muted)] flex items-center gap-3">
-                <span className="font-semibold text-[var(--fg-primary)]">01</span>
-                <span className="text-[var(--fg-subtle)]">//</span>
-                <span>CHAPTER 01</span>
-              </div>
-
-              <h2 className="text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tighter uppercase leading-none text-[var(--fg-primary)]">
-                SELECTED WORK
-              </h2>
-
-              <div className="font-mono text-xs sm:text-sm tracking-widest uppercase text-[var(--fg-subtle)] flex flex-wrap items-center gap-x-4 gap-y-2 border-l-2 border-[var(--border-primary)] pl-4">
-                <span>SELECTED PROJECTS</span>
-                <span>/</span>
-                <span>RESEARCH</span>
-                <span>/</span>
-                <span>EXPERIMENTS</span>
-              </div>
+            {/* Navigation Header */}
+            <div className="pointer-events-auto">
+              <Header />
             </div>
 
-            {/* Chapter 01 Main Focus: Accordify */}
-            <SelectedWork />
-          </div>
-        </section>
+            {/* Main Hero Editorial Stage */}
+            <div className="relative z-10 my-auto py-12 flex flex-col items-start justify-center w-full pointer-events-auto">
+              <HeroMetaUpper />
+              <HeroTitle />
+              <HeroMetaLower />
+            </div>
+
+            {/* Scroll Affordance Bar */}
+            <footer className="relative z-20 flex items-center justify-between pt-4 border-t border-[var(--border-primary)] pointer-events-auto">
+              <div className="font-mono text-xs tracking-widest text-[var(--fg-subtle)] uppercase">
+                CHAPTER // 00
+              </div>
+              <ScrollIndicator />
+            </footer>
+          </section>
+
+          {/* Chapter 01 Entry: Masked Overlap Reveal directly behind Hero */}
+          <section
+            style={{ clipPath: "inset(100% 0% 0% 0%)" }}
+            className="chapter-01-boundary absolute inset-0 w-full h-full flex flex-col justify-start bg-[var(--bg-primary)] text-[var(--fg-primary)] select-none z-20 overflow-y-auto overflow-x-hidden"
+          >
+            <div className="chapter-01-content translate-y-10 opacity-0 w-full flex flex-col items-start">
+              {/* Chapter 01 Header */}
+              <div className="w-full p-6 sm:p-12 md:p-16 flex flex-col items-start gap-4 border-b border-[var(--border-primary)]">
+                <div className="font-mono text-xs tracking-widest uppercase text-[var(--fg-muted)] flex items-center gap-3">
+                  <span className="font-semibold text-[var(--fg-primary)]">01</span>
+                  <span className="text-[var(--fg-subtle)]">{"//"}</span>
+                  <span>CHAPTER 01</span>
+                </div>
+
+                <h2 className="text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tighter uppercase leading-none text-[var(--fg-primary)]">
+                  SELECTED WORK
+                </h2>
+
+                <div className="font-mono text-xs sm:text-sm tracking-widest uppercase text-[var(--fg-subtle)] flex flex-wrap items-center gap-x-4 gap-y-2 border-l-2 border-[var(--border-primary)] pl-4">
+                  <span>SELECTED PROJECTS</span>
+                  <span>/</span>
+                  <span>RESEARCH</span>
+                  <span>/</span>
+                  <span>EXPERIMENTS</span>
+                </div>
+              </div>
+
+              {/* Chapter 01 Main Focus: Accordify */}
+              <SelectedWork />
+            </div>
+          </section>
+        </div>
       </div>
-    </div>
+    </CharacterProvider>
   );
 }
