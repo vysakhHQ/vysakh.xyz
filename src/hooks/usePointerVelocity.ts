@@ -1,11 +1,19 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { PointerState } from "@/types/character";
 
-export type { PointerState };
+export interface PointerState {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  speed: number;
+  dirX: number;
+  dirY: number;
+  angle: number;
+  isMoving: boolean;
+}
 
-// Re-export type alias for backwards compatibility
 export type PointerVelocity = PointerState;
 
 type PointerSubscriber = (state: PointerState) => void;
@@ -24,25 +32,51 @@ let globalPointerState: PointerState = {
   isMoving: false,
 };
 
+let hasSample = false;
 let lastTime = 0;
 let lastX = 0;
 let lastY = 0;
 let isListenerActive = false;
 let stopMovingTimer: ReturnType<typeof setTimeout> | null = null;
 
+function broadcast(state: PointerState) {
+  subscribers.forEach((sub) => {
+    sub(state);
+  });
+}
+
 function handleGlobalPointerMove(e: PointerEvent) {
   const now = performance.now();
-  const dt = Math.max((now - lastTime) / 1000, 0.001); // seconds
 
+  // Guard first pointer event so velocity does not spike from (0, 0) / t=0
+  if (!hasSample) {
+    hasSample = true;
+    lastTime = now;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    globalPointerState = {
+      x: e.clientX,
+      y: e.clientY,
+      vx: 0,
+      vy: 0,
+      speed: 0,
+      dirX: 0,
+      dirY: 0,
+      angle: 0,
+      isMoving: false,
+    };
+    broadcast(globalPointerState);
+    return;
+  }
+
+  const dt = Math.max((now - lastTime) / 1000, 0.004);
   const dx = e.clientX - lastX;
   const dy = e.clientY - lastY;
 
   const vx = dx / dt;
   const vy = dy / dt;
+  const dist = Math.hypot(dx, dy);
   const speed = Math.sqrt(vx * vx + vy * vy);
-  const dirX = speed > 0 ? dx / Math.hypot(dx, dy) : 0;
-  const dirY = speed > 0 ? dy / Math.hypot(dx, dy) : 0;
-  const angle = Math.atan2(dy, dx);
 
   globalPointerState = {
     x: e.clientX,
@@ -50,9 +84,9 @@ function handleGlobalPointerMove(e: PointerEvent) {
     vx,
     vy,
     speed,
-    dirX,
-    dirY,
-    angle,
+    dirX: dist > 0 ? dx / dist : 0,
+    dirY: dist > 0 ? dy / dist : 0,
+    angle: Math.atan2(dy, dx),
     isMoving: speed > 15,
   };
 
@@ -60,12 +94,8 @@ function handleGlobalPointerMove(e: PointerEvent) {
   lastX = e.clientX;
   lastY = e.clientY;
 
-  // Broadcast to all active subscribers
-  subscribers.forEach((sub) => {
-    sub(globalPointerState);
-  });
+  broadcast(globalPointerState);
 
-  // Reset isMoving after cursor stops
   if (stopMovingTimer) clearTimeout(stopMovingTimer);
   stopMovingTimer = setTimeout(() => {
     globalPointerState = {
@@ -75,13 +105,15 @@ function handleGlobalPointerMove(e: PointerEvent) {
       speed: 0,
       isMoving: false,
     };
-    subscribers.forEach((sub) => sub(globalPointerState));
+    broadcast(globalPointerState);
   }, 100);
 }
 
 function ensurePointerListener() {
   if (typeof window === "undefined" || isListenerActive) return;
-  window.addEventListener("pointermove", handleGlobalPointerMove, { passive: true });
+  window.addEventListener("pointermove", handleGlobalPointerMove, {
+    passive: true,
+  });
   isListenerActive = true;
 }
 
@@ -90,6 +122,7 @@ function detachPointerListenerIfEmpty() {
   if (subscribers.size === 0) {
     window.removeEventListener("pointermove", handleGlobalPointerMove);
     isListenerActive = false;
+    hasSample = false;
     if (stopMovingTimer) {
       clearTimeout(stopMovingTimer);
       stopMovingTimer = null;
@@ -102,20 +135,21 @@ export function getPointerState(): PointerState {
 }
 
 /**
- * Unified pointer velocity and direction tracking hook.
- * Dispatches from a single shared global pointer listener to prevent redundant event listeners.
+ * Shared global pointer velocity listener.
+ * Uses a stable subscriber wrapper so inline callbacks never detach/re-attach the listener.
  */
 export function usePointerVelocity(callback?: (velocity: PointerState) => void) {
   const callbackRef = useRef(callback);
+  const hasCallback = Boolean(callback);
 
   useEffect(() => {
     callbackRef.current = callback;
-  }, [callback]);
+  });
 
   useEffect(() => {
-    ensurePointerListener();
+    if (!hasCallback) return;
 
-    if (!callback) return;
+    ensurePointerListener();
 
     const subscriber: PointerSubscriber = (state) => {
       callbackRef.current?.(state);
@@ -127,7 +161,5 @@ export function usePointerVelocity(callback?: (velocity: PointerState) => void) 
       subscribers.delete(subscriber);
       detachPointerListenerIfEmpty();
     };
-  }, [callback]);
-
-  return globalPointerState;
+  }, [hasCallback]);
 }

@@ -1,50 +1,22 @@
-"use client";
+import React from "react";
+import { SiteHeader } from "@/components/chrome/SiteHeader";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { WritingSection } from "@/components/sections/WritingSection";
 
-import React, { useState, useSyncExternalStore } from "react";
-import { CursorProvider } from "@/components/cursor/CursorContext";
-import { Cursor } from "@/components/cursor/Cursor";
-import { IntroSequence } from "@/components/intro/IntroSequence";
-import { Hero } from "@/components/hero/Hero";
-
-function subscribeIntro() {
-  return () => {};
-}
-
-function getIntroSnapshot() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const forceIntro = urlParams.get("intro") === "1";
-  const hasSeenIntro = sessionStorage.getItem("vysakh-intro-seen");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return (forceIntro || !hasSeenIntro) && !prefersReducedMotion;
-}
-
-function getIntroServerSnapshot() {
-  return false;
-}
-
-export default function Home() {
-  const shouldPlayIntro = useSyncExternalStore(
-    subscribeIntro,
-    getIntroSnapshot,
-    getIntroServerSnapshot
-  );
-  const [introDismissed, setIntroDismissed] = useState(false);
-
-  const showIntro = shouldPlayIntro && !introDismissed;
-
+export default function HomePage() {
   return (
-    <CursorProvider>
-      <main id="main-content" className="w-full min-h-screen bg-[var(--bg-primary)]">
-        <Cursor />
-
-        {/* Hero stage is the permanent interactive base */}
-        <Hero />
-
-        {/* Intro sequence overlays opening choreography without tearing down Hero DOM */}
-        {showIntro && (
-          <IntroSequence onComplete={() => setIntroDismissed(true)} />
-        )}
+    <div className="min-h-screen flex flex-col">
+      <SiteHeader />
+      <main id="main-content" className="flex-1">
+        <HeroSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <WritingSection />
       </main>
-    </CursorProvider>
+      <SiteFooter />
+    </div>
   );
 }

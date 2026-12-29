@@ -1,66 +1,200 @@
 @import "tailwindcss";
 
 :root {
-  /* Restrained Visual Foundation Tokens */
-  --bg-primary: #080808;
-  --bg-surface: #121212;
-  --bg-subtle: #1a1a1a;
-  
-  --fg-primary: #f4f3ef;
-  --fg-muted: #888884;
-  --fg-subtle: #555552;
-  
-  --border-primary: rgba(244, 243, 239, 0.12);
-  --border-subtle: rgba(244, 243, 239, 0.06);
+  /* Core Palette — Independent Print & Early-2000s Personal Web */
+  --cream: #F6EED6;
+  --cream-bright: #FCF8EB;
+  --cream-deep: #EBE0BF;
+  --cobalt: #2045CD;
+  --cobalt-dark: #15309A;
+  --cherry: #E53835;
+  --cherry-ui: #C22624;
+  --sunflower: #FFD331;
+  --green: #A7CE46;
+  --pink: #F49AB7;
+  --ink: #24221F;
+  --ink-muted: #524B42;
 
-  /* Grid & Structural System Tokens */
-  --grid-line: rgba(244, 243, 239, 0.08);
+  /* Soft full-bleed band tints derived from the core palette */
+  --band-green: #E7EECF;
+  --band-pink: #F7E5EC;
+  --band-sunflower: #FBF0B5;
+  --band-paper: #FAF4E2;
 }
 
 @theme inline {
-  --color-background: var(--bg-primary);
-  --color-surface: var(--bg-surface);
-  --color-foreground: var(--fg-primary);
-  --color-muted: var(--fg-muted);
-  --color-subtle: var(--fg-subtle);
-  --color-border: var(--border-primary);
+  --color-cream: var(--cream);
+  --color-cream-bright: var(--cream-bright);
+  --color-cream-deep: var(--cream-deep);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-dark: var(--cobalt-dark);
+  --color-cherry: var(--cherry);
+  --color-cherry-ui: var(--cherry-ui);
+  --color-sunflower: var(--sunflower);
+  --color-green: var(--green);
+  --color-pink: var(--pink);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-band-green: var(--band-green);
+  --color-band-pink: var(--band-pink);
+  --color-band-sunflower: var(--band-sunflower);
+  --color-band-paper: var(--band-paper);
 
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-titan-one), "Arial Black", Impact, sans-serif;
+  --font-sans: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Global Reset & Base Styling */
-html,
+html {
+  background-color: var(--cream);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
-  background-color: var(--bg-primary);
-  color: var(--fg-primary);
+  background-color: var(--cream);
+  color: var(--ink);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Technical Monospace Selection */
-.font-mono {
-  font-family: var(--font-mono);
+/* Very quiet paper feel reserved for open cream areas */
+.paper-quiet {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(36, 34, 31, 0.032) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Grid overlay helper for visible structural logic */
-.bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 80px 80px;
+::selection {
+  background-color: var(--sunflower);
+  color: var(--ink);
+}
+
+/* Crisp visible keyboard focus indicator */
+:focus-visible {
+  outline: 2.5px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.focus-light:focus-visible {
+  outline-color: var(--sunflower);
+}
+
+/* Monumental VYSAKH identity wordmark — red faces, cream outline, cobalt offset */
+.wordmark-letter {
+  color: var(--cherry);
+  -webkit-text-stroke: 0.082em var(--cream-bright);
+  paint-order: stroke fill;
+  text-shadow:
+    0.025em 0.025em 0px var(--ink),
+    0.055em 0.055em 0px var(--cobalt),
+    0.078em 0.078em 0px var(--ink);
+}
+
+@supports not (paint-order: stroke fill) {
+  .wordmark-letter {
+    -webkit-text-stroke: 0px;
+    text-shadow:
+      -2px -2px 0px var(--cream-bright),
+      2px -2px 0px var(--cream-bright),
+      -2px 2px 0px var(--cream-bright),
+      2px 2px 0px var(--cream-bright),
+      5px 5px 0px var(--cobalt),
+      8px 8px 0px var(--ink);
+  }
+}
+
+/* Selective tactile print button (used sparingly for primary actions only) */
+.print-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.print-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.print-cta:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+/* Editorial underline link with animated underline growth */
+.ed-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid currentColor;
+  transition: opacity 150ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms ease;
+}
+
+.ed-link:hover {
+  transform: translateY(-1px);
+}
+
+.ed-link-arrow {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-link:hover .ed-link-arrow {
+  transform: translate(2px, -1px);
+}
+
+/* Selective sticker micro-reaction */
+.sticker-tilt {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-tilt:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+/* Subtle dot-grid accent reserved solely for diagram paper inserts */
+.graph-note {
+  background-image:
+    linear-gradient(to right, rgba(36, 34, 31, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 34, 31, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Reduced Motion Infrastructure */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .print-cta:hover,
+  .print-cta:active,
+  .ed-link:hover,
+  .ed-link:hover .ed-link-arrow,
+  .sticker-tilt:hover {
+    transform: none;
+  }
+
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
