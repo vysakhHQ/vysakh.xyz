@@ -1,26 +1,22 @@
-"use client";
+import React from "react";
+import { SiteHeader } from "@/components/chrome/SiteHeader";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { WritingSection } from "@/components/sections/WritingSection";
 
-import React, { useState } from "react";
-import { CursorProvider } from "@/components/cursor/CursorContext";
-import { Cursor } from "@/components/cursor/Cursor";
-import { IntroSequence } from "@/components/intro/IntroSequence";
-import { Hero } from "@/components/hero/Hero";
-
-export default function Home() {
-  const [introFinished, setIntroFinished] = useState(false);
-
+export default function HomePage() {
   return (
-    <CursorProvider>
-      <main id="main-content" className="w-full min-h-screen bg-[var(--bg-primary)]">
-        <Cursor />
-
-        {/* Intro sequence handles opening choreography and hands off to Hero */}
-        {!introFinished ? (
-          <IntroSequence onComplete={() => setIntroFinished(true)} />
-        ) : (
-          <Hero />
-        )}
+    <div className="min-h-screen flex flex-col">
+      <SiteHeader />
+      <main id="main-content" className="flex-1">
+        <HeroSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <WritingSection />
       </main>
-    </CursorProvider>
+      <SiteFooter />
+    </div>
   );
 }
