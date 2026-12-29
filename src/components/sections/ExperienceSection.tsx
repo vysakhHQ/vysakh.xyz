@@ -26,8 +26,8 @@ export function ExperienceSection() {
           <div className="lg:col-span-7 divide-y divide-ink/20 border-t border-b border-ink/20">
             {experiences.map((exp) => (
               <article key={exp.id} className="py-7 space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="font-sans font-bold text-xl sm:text-2xl tracking-tight text-ink">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="font-sans font-bold text-xl sm:text-2xl tracking-tight text-ink min-w-0">
                     {exp.organization}
                     <span className="font-normal text-ink-muted">
                       {" — "}
@@ -35,7 +35,7 @@ export function ExperienceSection() {
                     </span>
                   </h3>
                   {exp.timeframe && (
-                    <span className="font-mono text-xs text-ink-muted shrink-0">
+                    <span className="font-mono text-xs text-ink-muted shrink-0 whitespace-nowrap">
                       {exp.timeframe}
                     </span>
                   )}
@@ -67,9 +67,10 @@ export function ExperienceSection() {
                   {profile.institution}
                 </p>
               </div>
-              <span className="font-mono text-xs text-ink-muted shrink-0">
-                {profile.graduationWindow}
-              </span>
+              <div className="font-mono text-xs text-ink-muted shrink-0 sm:text-right">
+                <div>{profile.graduationWindow}</div>
+                {profile.cgpa && <div className="mt-0.5 text-ink">CGPA: {profile.cgpa}</div>}
+              </div>
             </article>
           </div>
 

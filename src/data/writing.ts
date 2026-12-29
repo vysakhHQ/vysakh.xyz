@@ -12,4 +12,13 @@ export const writings: WritingItem[] = [
     tags: ["Go", "PostgreSQL", "Backend", "Reliability"],
     url: "https://dev.to/vysakh/building-a-reliable-webhook-delivery-service-in-go-1cfc",
   },
+  {
+    id: "uav-traffic-medium",
+    title: "Building a UAV Traffic Monitoring System Using YOLOv8 and Computer Vision",
+    publication: "Medium",
+    summary:
+      "Explains the design of a real-time YOLOv8 and OpenCV pipeline that processes video frames to detect vehicles, count categories, and estimate traffic density.",
+    tags: ["YOLOv8", "OpenCV", "Computer Vision", "Python"],
+    url: "https://medium.com/@vysakhmethalayil/building-a-uav-traffic-monitoring-system-using-yolov8-and-computer-vision-84fb95e13045",
+  },
 ];

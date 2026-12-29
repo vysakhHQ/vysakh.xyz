@@ -3,17 +3,41 @@ import { ExperienceItem } from "./types";
 export const experiences: ExperienceItem[] = [
   {
     id: "coptercode",
-    organization: "CopterCode",
-    role: "Backend Development Internship",
-    timeframe: "Summer 2026",
+    organization: "CopterCode (IIT Madras Research Park)",
+    role: "Software Developer Intern",
+    timeframe: "Jul – Aug 2026",
     summary:
-      "Contributed to backend development on Accordify, CopterCode’s AI contract generation and document intelligence platform.",
+      "Built full-stack features for Accordify, an AI-powered contract generation platform, using Next.js, React, TypeScript, NestJS, and Supabase.",
     details: [
-      "Worked on application services with NestJS and authentication infrastructure using Supabase Auth.",
-      "Supported contract-generation backend workflows in a production web product.",
+      "Implemented authentication and backend integrations in a 10-member team using Git and GitHub.",
       "Recognized as Outstanding Summer Intern (July 2026).",
     ],
     accent: "pink",
+  },
+  {
+    id: "srm-urop",
+    organization: "SRM UROP",
+    role: "Undergraduate Researcher",
+    timeframe: "Sep 2025 – Present",
+    summary:
+      "Undergraduate Research Opportunity Program work spanning IoT/UAV systems and blockchain-enabled data management.",
+    details: [
+      "Developing Smart Irrigocopter, an IoT and UAV system for precision irrigation.",
+      "Researching blockchain-enabled data management and preparing a technical paper.",
+    ],
+    accent: "green",
+  },
+  {
+    id: "yeulumin",
+    organization: "Yeulumin.AI",
+    role: "Co-Founder",
+    timeframe: "Dec 2024 – Present",
+    summary:
+      "Co-founded an AI-powered apparel customization platform, pre-incubated at SRMIST’s Directorate of Entrepreneurship and Innovation (DEI).",
+    details: [
+      "Designed the UI/UX and built frontend features and AI-powered design workflows.",
+    ],
+    accent: "sunflower",
   },
   {
     id: "npcil",

@@ -14,6 +14,7 @@ export interface ProfileData {
   degree: string;
   institution: string;
   graduationWindow: string;
+  cgpa?: string;
   statusLabel: string;
   headline: string;
   intro: string;
@@ -63,7 +64,7 @@ export interface ProjectItem {
   links: ProjectLink[];
   media?: ProjectMedia[];
   featured: boolean;
-  diagramType?: "aerofleet" | "webhook" | "secureshare" | "irrigocopter";
+  diagramType?: "aerofleet" | "webhook" | "secureshare" | "phishshield" | "irrigocopter";
   recognition?: string;
 }
 
@@ -101,8 +102,8 @@ export interface WritingItem {
   id: string;
   title: string;
   publication: string;
-  date: string;
-  readTime: string;
+  date?: string;
+  readTime?: string;
   summary: string;
   tags: string[];
   url: string;

@@ -10,8 +10,9 @@ export function ProjectsSection() {
   const aerofleet = projects[0];
   const webhook = projects[1];
   const secureshare = projects[2];
-  const accordify = projects[3];
-  const irrigocopter = projects[4];
+  const phishshield = projects[3];
+  const accordify = projects[4];
+  const irrigocopter = projects[5];
 
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-[56px]">
@@ -26,8 +27,8 @@ export function ProjectsSection() {
               Selected work
             </h2>
             <p className="font-mono text-xs text-ink-muted max-w-xs leading-relaxed">
-              Five projects across distributed systems, security, backend
-              engineering, and hardware.
+              Six projects across distributed systems, security, applied ML,
+              full-stack engineering, and hardware.
             </p>
           </div>
 
@@ -285,7 +286,92 @@ export function ProjectsSection() {
         </EditorialReveal>
       </article>
 
-      {/* 04 · Accordify — Full-bleed Soft Pink Proof Spread (clean landing-dark.png only) */}
+      {/* 04 · PhishShield-SRM — Clean Cream Bright Hybrid Scoring Spread */}
+      <article
+        id={`project-${phishshield.slug}`}
+        className="w-full bg-cream-bright border-b border-ink/20 scroll-mt-[56px]"
+      >
+        <EditorialReveal className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">
+                {phishshield.category}
+              </div>
+
+              <h3 className="font-sans font-extrabold text-4xl sm:text-5xl leading-[1.0] tracking-[-0.035em] text-ink">
+                {phishshield.title}
+              </h3>
+
+              <p className="text-base sm:text-lg leading-[1.65] text-ink-muted max-w-[52ch]">
+                {phishshield.summary}
+              </p>
+
+              <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-ink-muted leading-relaxed">
+                {phishshield.stack.map((item) => (
+                  <span key={item} className="whitespace-nowrap">
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-6 pt-2">
+                <Link
+                  href={`/projects/${phishshield.slug}`}
+                  className="ed-link text-xs sm:text-sm text-cobalt hover:text-cherry-ui"
+                >
+                  <span>Read case study</span>
+                  <ArrowIcon direction="right" className="ed-link-arrow w-3.5 h-3.5" />
+                </Link>
+                <a
+                  href={phishshield.links[0].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ed-link text-xs sm:text-sm text-ink hover:text-cobalt"
+                >
+                  <span>GitHub</span>
+                  <ArrowIcon direction="up-right" className="ed-link-arrow w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-8 lg:pt-8 space-y-6">
+              <div className="space-y-2 pb-5 border-b border-ink/20">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Score fusion (activeTab MV3 + FastAPI)
+                </div>
+                <div className="font-mono text-sm sm:text-base font-bold text-ink">
+                  0.4 × heuristic + 0.6 × DistilBERT
+                </div>
+                <div className="h-2.5 w-full flex border border-ink overflow-hidden" aria-hidden="true">
+                  <div className="w-[40%] bg-sunflower border-r border-ink" />
+                  <div className="w-[60%] bg-cobalt" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 font-mono">
+                <div>
+                  <div className="font-sans font-extrabold text-3xl tracking-tight text-ink">
+                    233/5k
+                  </div>
+                  <div className="text-[11px] text-ink-muted mt-1 leading-snug">
+                    PhishTank flagged ≥30 (heuristic-only, 4.7%)
+                  </div>
+                </div>
+                <div>
+                  <div className="font-sans font-extrabold text-3xl tracking-tight text-ink">
+                    1/5k
+                  </div>
+                  <div className="text-[11px] text-ink-muted mt-1 leading-snug">
+                    Tranco top domains flagged ≥30
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </EditorialReveal>
+      </article>
+
+      {/* 05 · Accordify — Full-bleed Soft Pink Proof Spread (clean landing-dark.png only) */}
       <article
         id={`project-${accordify.slug}`}
         className="w-full bg-band-pink border-b border-ink/20 scroll-mt-[56px]"
@@ -316,9 +402,15 @@ export function ProjectsSection() {
                 {accordify.summary}
               </p>
 
-              <p className="font-mono text-xs text-ink-muted">
-                Backend Intern · NestJS · Supabase Auth
-              </p>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-ink-muted leading-relaxed">
+                <span className="whitespace-nowrap">Software Developer Intern</span>
+                <span className="whitespace-nowrap">Jul–Aug 2026</span>
+                <span className="whitespace-nowrap">Next.js</span>
+                <span className="whitespace-nowrap">React</span>
+                <span className="whitespace-nowrap">TypeScript</span>
+                <span className="whitespace-nowrap">NestJS</span>
+                <span className="whitespace-nowrap">Supabase</span>
+              </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-2">
                 <a
@@ -372,14 +464,15 @@ export function ProjectsSection() {
               <RotorEmblem className="w-16 h-16 sm:w-20 sm:h-20 shrink-0" />
               <div className="space-y-1.5">
                 <div className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-                  Best Model · 21 April 2025
+                  Best Model · 21 April 2025 · SRM UROP
                 </div>
                 <h3 className="font-sans font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-ink">
                   {irrigocopter.title}
                 </h3>
                 <p className="text-sm sm:text-base text-ink/85 max-w-xl leading-relaxed">
-                  Quadcopter precision agriculture project recognized by
-                  SRM&apos;s Department of Physics and Nanotechnology.
+                  IoT and UAV system for precision irrigation, recognized by
+                  SRM&apos;s Department of Physics and Nanotechnology and
+                  continued under SRM UROP (Sep 2025–Present).
                 </p>
               </div>
             </div>

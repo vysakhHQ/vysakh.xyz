@@ -31,7 +31,9 @@ export function WritingSection() {
                 className="py-7 space-y-3 group"
               >
                 <div className="font-mono text-xs text-ink-muted">
-                  {post.publication} · {post.date} · {post.readTime}
+                  {[post.publication, post.date, post.readTime]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </div>
 
                 <h3 className="font-sans font-bold text-2xl sm:text-3xl leading-tight tracking-[-0.025em] text-ink">

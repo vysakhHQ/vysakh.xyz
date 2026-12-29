@@ -9,6 +9,7 @@ export const profile: ProfileData = {
   degree: "B.Tech Computer Science and Engineering",
   institution: "SRM Institute of Science and Technology",
   graduationWindow: "2024–2028 (expected)",
+  cgpa: "7.9 / 10",
   statusLabel: "Open for internships",
   headline: "Backend systems, drone telemetry & playful web craft.",
   intro:

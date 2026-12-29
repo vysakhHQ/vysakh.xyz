@@ -154,6 +154,7 @@ export const projects: ProjectItem[] = [
       "Direct-to-S3/MinIO presigned PUT/GET URLs (If-None-Match: *), magic-byte inspection, and streaming UTF-8 validation.",
       "Expiring, permanently revocable 256-bit bearer share links stored strictly as SHA-256 hashes (no-referrer).",
       "Persistent owner-only audit logs and atomic Lua fixed-window Redis rate limiting (fail-closed 503).",
+      "Verified access control with Vitest and Supertest: unrelated users receive 404 while permitted users can access files.",
     ],
     honestyNote:
       "Local verification runs against PostgreSQL, Redis, and MinIO in Docker Compose. Real Google OAuth sign-in and AWS S3 IAM/KMS behavior have not been verified in a deployed production environment.",
@@ -168,30 +169,87 @@ export const projects: ProjectItem[] = [
     diagramType: "secureshare",
   },
   {
-    slug: "accordify",
+    slug: "phishshield-srm",
     index: "04",
+    title: "PhishShield-SRM",
+    shortTitle: "PhishShield",
+    category: "Hybrid Phishing Detection (MV3 + FastAPI)",
+    tagline: "Chrome extension & FastAPI backend pairing rule-based URL heuristics with a fine-tuned DistilBERT classifier.",
+    summary:
+      "A minimal-permission Manifest V3 Chrome extension and FastAPI backend built for SRMIST students, fusing a rule-based URL heuristic engine with a fine-tuned DistilBERT email classifier to score active tabs and Gmail threads.",
+    description: [
+      "PhishShield-SRM combines fast, explainable URL heuristics with NLP email classification so users get both a risk verdict and clear human-readable reasons for suspicious pages or messages.",
+      "The public repository houses the activeTab-only Chrome extension, a FastAPI inference service combining heuristic and DistilBERT scores (0.4 × heuristic + 0.6 × NLP, with a high-risk override at >= 50), graceful heuristic-only fallback when weights aren't loaded, a CPU-only Dockerfile, unit and API tests, and GitHub Actions CI.",
+    ],
+    timeframe: "2026",
+    accent: "cobalt",
+    stack: [
+      "Python",
+      "FastAPI",
+      "DistilBERT",
+      "PyTorch",
+      "Chrome Extension (MV3)",
+      "Docker",
+      "GitHub Actions",
+    ],
+    highlights: [
+      "Minimal-permission Chrome Manifest V3 extension (activeTab only) extracting visible text from active tabs and Gmail threads.",
+      "Rule-based URL engine covering SRMIST and brand impersonation, homograph/IDN punycode, suspicious TLDs, raw IPv4/IPv6 hosts, URL shorteners, and urgency keywords.",
+      "FastAPI backend fusing heuristic and fine-tuned distilbert-base-uncased scores (0.4 × heuristic + 0.6 × NLP) with heuristic-only fallback mode.",
+      "Model weights (~255 MB) hosted via GitHub Releases rather than Git history; CPU-only Docker container reads PORT.",
+      "Unit tests (stdlib unittest) and FastAPI TestClient endpoint tests executed automatically in GitHub Actions CI.",
+    ],
+    evidence: [
+      {
+        label: "PhishTank heuristic benchmark",
+        value: "233 / 5,000",
+        context:
+          "4.7% flagged (>= 30) and 7 (0.1%) flagged (>= 50), avg score 6.9 on the local 5,000-URL PhishTank split (heuristic-only).",
+      },
+      {
+        label: "Tranco false-positive check",
+        value: "1 / 5,000",
+        context:
+          "0.0% rounded flagged (>= 30) and 0 flagged (>= 50), avg score 0.7 on the local 5,000-URL Tranco legitimate split.",
+      },
+    ],
+    honestyNote:
+      "The public repo explicitly documents honest limitations: lexical URL rules miss clean-path compromised HTTPS domains, DistilBERT weights were fine-tuned on the historical CEAS_08 (2008) corpus, and only Gmail extraction is currently implemented.",
+    links: [
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/vysakhHQ/phishshield",
+        external: true,
+      },
+    ],
+    featured: true,
+    diagramType: "phishshield",
+  },
+  {
+    slug: "accordify",
+    index: "05",
     title: "Accordify",
     shortTitle: "Accordify",
     category: "AI Contract Intelligence (CopterCode)",
-    tagline: "Live legal agreement platform — backend contribution with NestJS & Supabase Auth.",
+    tagline: "Live legal agreement platform — full-stack internship work with Next.js, React, NestJS & Supabase.",
     summary:
-      "AI-powered contract generation and document intelligence platform developed at CopterCode. My internship contribution focused on backend application services, authentication infrastructure, and contract-generation workflows.",
+      "AI-powered contract generation platform developed at CopterCode (IIT Madras Research Park). During my Jul–Aug 2026 internship, I built full-stack features, authentication, and backend integrations in a 10-member team.",
     description: [
       "Accordify is a proprietary legal operating system and digital agreement platform built by CopterCode to help teams draft, review, and manage structured contracts.",
-      "Working on the backend side as an intern, I contributed to application services built with NestJS and authentication infrastructure backed by Supabase Auth, supporting contract-generation workflows.",
+      "Working as a Software Developer Intern in a 10-member team (Jul–Aug 2026), I built full-stack features using Next.js, React, TypeScript, NestJS, and Supabase, and implemented authentication and backend integrations using Git and GitHub.",
     ],
-    role: "Backend Intern",
-    timeframe: "2026",
-    team: "10 (team metadata from prior portfolio)",
+    role: "Software Developer Intern",
+    timeframe: "Jul – Aug 2026",
+    team: "10 members",
     accent: "pink",
-    stack: ["NestJS", "Supabase Auth", "Backend Services"],
+    stack: ["Next.js", "React", "TypeScript", "NestJS", "Supabase"],
     highlights: [
-      "Contributed to backend application services supporting contract-generation workflows.",
-      "Worked on authentication infrastructure using Supabase Auth.",
-      "Real, live commercial product hosted by CopterCode.",
+      "Built full-stack features for Accordify across frontend and backend surfaces.",
+      "Implemented authentication and backend integrations with NestJS and Supabase.",
+      "Collaborated in a 10-member team using Git and GitHub; recognized as Outstanding Summer Intern (July 2026).",
     ],
     honestyNote:
-      "Source code is proprietary to CopterCode. Team size (10) reflects prior portfolio metadata. Image shown is a real product capture of Accordify.",
+      "Source code is proprietary to CopterCode. Image shown is a real product capture of Accordify.",
     links: [
       {
         label: "Live Product",
@@ -212,23 +270,23 @@ export const projects: ProjectItem[] = [
   },
   {
     slug: "smart-irrigocopter",
-    index: "05",
+    index: "06",
     title: "Smart Irrigocopter",
     shortTitle: "Irrigocopter",
-    category: "Precision Agriculture · Hardware Recognition",
-    tagline: "Quadcopter precision agriculture project — awarded Best Model (21 April 2025).",
+    category: "Precision Agriculture · SRM UROP Research",
+    tagline: "IoT and UAV precision irrigation system — awarded Best Model (21 April 2025).",
     summary:
-      "A quadcopter-related precision agriculture engineering project recognized with the Best Model award from SRM’s Department of Physics and Nanotechnology on 21 April 2025.",
+      "An IoT and UAV system for precision irrigation developed under SRM UROP (Sep 2025–Present) and recognized with the Best Model award from SRM’s Department of Physics and Nanotechnology on 21 April 2025.",
     description: [
-      "Smart Irrigocopter explores applying quadcopter hardware to precision agriculture workflows.",
-      "The project received Best Model recognition from the Department of Physics and Nanotechnology at SRM Institute of Science and Technology on 21 April 2025.",
+      "Smart Irrigocopter explores pairing quadcopter hardware with IoT workflows for precision irrigation.",
+      "The project received Best Model recognition from the Department of Physics and Nanotechnology at SRM Institute of Science and Technology on 21 April 2025, and continues under my SRM UROP undergraduate research alongside blockchain-enabled data management work.",
     ],
-    timeframe: "April 2025",
+    timeframe: "Apr 2025 – Present",
     accent: "sunflower",
-    stack: ["Quadcopter Hardware", "Precision Agriculture"],
+    stack: ["UAV / Quadcopter Hardware", "IoT", "Precision Irrigation"],
     highlights: [
       "Best Model recognition — Department of Physics and Nanotechnology, SRM (21 April 2025).",
-      "Part of ongoing curiosity connecting hardware systems with software engineering.",
+      "Continued as an active SRM UROP research project (Sep 2025–Present).",
     ],
     recognition: "Best Model · 21 April 2025",
     honestyNote:
